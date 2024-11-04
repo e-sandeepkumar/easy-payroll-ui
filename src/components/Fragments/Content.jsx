@@ -3,13 +3,14 @@ import InvoiceForm from '../NewInvoice/InvoiceForm';
 import TimeTracking from '../TimeTrack/TimeTracking';
 import NewClient from '../AddClient/NewClient';
 import HorizontalMenu from './HorizontalMenu';
+import Dashboard from '../Dashboard/Dashboard';
 
 const Content = ({ selectedPage }) => {
   // Conditionally render the content based on the selected page
   const renderContent = () => {
     switch (selectedPage) {
       case 'Home':
-        return renderPage('Home Page', 'This is the Home page content.');
+        return  <Dashboard/>;
       case 'Planner':
         return <NewClient />;
       case 'Overview':

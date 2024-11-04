@@ -9,6 +9,7 @@ import LeftSideMenu from './components/Navigation/LeftSideMenu';
 import Layout from './components/Fragments/Layout';
 import LoginPage from './components/Login/LoginPage';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import Dashboard from './components/Dashboard/Dashboard';
 
 //import Invoice from './components/Invoice';
 
