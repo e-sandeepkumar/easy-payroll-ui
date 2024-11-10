@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
+import Chart from 'react-apexcharts'; // Import ApexCharts
 import { HiOutlineMinus, HiOutlinePlus } from 'react-icons/hi';
 
 const HorizontalMenu = () => {
-  const [selectedItem, setSelectedItem] = useState(null);
-  const [minimized, setMinimized] = useState({}); // Track minimize state for each section
+  const [selectedItem, setSelectedItem] = useState("Overview");
+  const [expandedItem, setExpandedItem] = useState(null);
 
   const menuItems = [
     "Overview",
@@ -15,6 +16,38 @@ const HorizontalMenu = () => {
     "Product & Services"
   ];
 
+  // Chart data for different sections
+  const columnChartData = {
+    series: [{ name: "Sales", data: [10, 20, 30, 40, 50] }],
+    options: {
+      chart: { type: "bar" },
+      xaxis: { categories: ["Jan", "Feb", "Mar", "Apr", "May"] },
+      title: { text: "Basic Column Chart" }
+    }
+  };
+
+  const groupedBarChartData = {
+    series: [
+      { name: "2019", data: [30, 40, 45, 50, 49] },
+      { name: "2020", data: [40, 60, 55, 70, 80] }
+    ],
+    options: {
+      chart: { type: "bar" },
+      xaxis: { categories: ["Q1", "Q2", "Q3", "Q4", "Q5"] },
+      title: { text: "Grouped Bar Chart" },
+      plotOptions: { bar: { horizontal: false } }
+    }
+  };
+
+  const donutChartData = {
+    series: [44, 55, 41, 17],
+    options: {
+      chart: { type: "donut" },
+      labels: ["A", "B", "C", "D"],
+      title: { text: "Simple Donut Chart" }
+    }
+  };
+
   return (
     <div className="p-4">
       {/* Menu Section */}
@@ -24,7 +57,7 @@ const HorizontalMenu = () => {
             key={idx}
             onClick={() => {
               setSelectedItem(item);
-              setMinimized({}); // Reset minimize state on new selection
+              setExpandedItem(null);
             }}
             className={`px-4 py-2 border rounded ${
               selectedItem === item ? 'bg-blue-500 text-white' : 'bg-gray-100 hover:bg-gray-200'
@@ -36,76 +69,63 @@ const HorizontalMenu = () => {
       </div>
 
       {/* Content Section */}
-      <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 overflow-y-auto max-h-[80vh]">
+      <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
         {selectedItem === "Overview" ? (
-          // Show all items in separate divs if "Overview" is selected
           menuItems.map((item, idx) => (
-            <div key={idx} className={`border rounded bg-gray-50 relative overflow-hidden h-[300px]`}>
+            <div key={idx} className="border rounded bg-gray-50 relative overflow-hidden h-[300px] w-[80%]">
               <div className="flex justify-between items-center p-2">
                 <h3 className="text-lg font-bold">{item}</h3>
-                {item === "Sales Orders" && (
-                  <div className="flex space-x-2">
-                    <button
-                      onClick={() => setMinimized((prev) => ({ ...prev, [item]: !prev[item] }))}
-                      className="text-sm"
-                    >
-                      {minimized[item] ? <HiOutlinePlus /> : <HiOutlineMinus />}
-                    </button>
-                  </div>
-                )}
+                <button onClick={() => setExpandedItem(item)} className="text-sm">
+                  <HiOutlinePlus />
+                </button>
               </div>
-              {/* Vertical scroll for each section */}
-              <div className={`h-[300px] overflow-y-auto ${minimized[item] ? 'h-10' : 'h-[calc(100%-40px)]'}`}>
-                {item === "All Sales" && <span className="text-right p-2">Sales</span>}
-                {item === "Invoices" && (
-                  <div className="text-right p-2">
-                    <select className="border rounded p-1">
-                      <option>Select</option>
-                      <option>Last 30 days</option>
-                      <option>This Month</option>
-                      <option>This Year</option>
-                    </select>
-                  </div>
-                )}
-                {item === "Estimates" && (
-                  <div className="text-right p-2 space-x-2">
-                    <button className="border rounded px-2 py-1">Button 1</button>
-                    <button className="border rounded px-2 py-1">Button 2</button>
-                  </div>
-                )}
-                {item === "Sales Orders" && (
-                  <div className="text-right p-2 space-x-2">
-
-                  </div>
-                )}
-                {(item !== "All Sales" && item !== "Invoices" && item !== "Estimates" && item !== "Sales Orders") && (
-                  <p className="mt-2 p-2">Content for {item}</p>
-                )}
+              <div className="overflow-y-auto h-[150px] p-2">
+                {item === "All Sales" && <Chart options={columnChartData.options} series={columnChartData.series} type="bar" height={150} />}
+                {item === "Invoices" && <Chart options={groupedBarChartData.options} series={groupedBarChartData.series} type="bar" height={150} />}
+                {item === "Estimates" && <Chart options={donutChartData.options} series={donutChartData.series} type="donut" height={150} />}
+                <p>Content for {item}</p>
               </div>
             </div>
           ))
         ) : (
-          // Show only the selected item if it's not "Overview"
           selectedItem && (
-            <div className={`border rounded bg-gray-50 relative overflow-hidden`}>
+            <div className="border rounded bg-gray-50 relative overflow-hidden h-[300px] w-[80%]">
               <div className="flex justify-between items-center p-2">
                 <h3 className="text-lg font-bold">{selectedItem}</h3>
-                {selectedItem === "Sales Orders" && (
-                  <button
-                    onClick={() => setMinimized((prev) => ({ ...prev, [selectedItem]: !prev[selectedItem] }))}
-                    className="text-sm"
-                  >
-                    {minimized[selectedItem] ? <HiOutlinePlus /> : <HiOutlineMinus />}
-                  </button>
-                )}
+                <button onClick={() => setExpandedItem(selectedItem)} className="text-sm">
+                  <HiOutlinePlus />
+                </button>
               </div>
-              <div className={`h-[300px] overflow-y-auto ${minimized[selectedItem] ? 'h-10' : 'h-[calc(100%-40px)]'}`}>
-                <p className="p-2">Content for {selectedItem}</p>
+              <div className="overflow-y-auto h-[150px] p-2">
+                {selectedItem === "All Sales" && <Chart options={columnChartData.options} series={columnChartData.series} type="bar" height={150} />}
+                {selectedItem === "Invoices" && <Chart options={groupedBarChartData.options} series={groupedBarChartData.series} type="bar" height={150} />}
+                {selectedItem === "Estimates" && <Chart options={donutChartData.options} series={donutChartData.series} type="donut" height={150} />}
+                <p>Content for {selectedItem}</p>
               </div>
             </div>
           )
         )}
       </div>
+
+      {/* Popup Modal for Expanded Item */}
+      {expandedItem && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+          <div className="bg-white p-6 rounded shadow-lg w-[80%] h-[80%] relative">
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="text-xl font-bold">{expandedItem}</h3>
+              <button onClick={() => setExpandedItem(null)} className="text-lg">
+                <HiOutlineMinus />
+              </button>
+            </div>
+            <div className="overflow-y-auto h-full p-4">
+              {expandedItem === "All Sales" && <Chart options={columnChartData.options} series={columnChartData.series} type="bar" height={300} />}
+              {expandedItem === "Invoices" && <Chart options={groupedBarChartData.options} series={groupedBarChartData.series} type="bar" height={300} />}
+              {expandedItem === "Estimates" && <Chart options={donutChartData.options} series={donutChartData.series} type="donut" height={300} />}
+              <p>Content for {expandedItem}</p>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
