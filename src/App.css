@@ -51,3 +51,11 @@ html, body, #root {
   height: 100%;
   margin: 0;
 }
+
+.text-smaller-Size {
+    font-size : smaller;
+}
+
+.text-small-Size {
+    font-size : smaller;
+}

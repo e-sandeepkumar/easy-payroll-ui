@@ -52,7 +52,7 @@ const Sidebar = ({ menuData, onSubMenuClick, userName, logoUrl }) => {
           className="font-semibold text-lg text-gray-300 px-4 cursor-pointer flex justify-between items-center"
           onClick={() => toggleMenu(key)}
         >
-          <div className="flex items-center">
+          <div className="flex items-center text-smaller-Size">
             <span className="mr-2">{menuIcons[key]}</span>
             {key}
           </div>
@@ -69,7 +69,7 @@ const Sidebar = ({ menuData, onSubMenuClick, userName, logoUrl }) => {
             {menuData[key].map((item, index) => (
               <li
                 key={index}
-                className="hover:bg-gray-700 px-4 py-2 cursor-pointer"
+                className="hover:bg-gray-700 px-4 py-2 cursor-pointer text-small-Size"
                 onClick={() => onSubMenuClick(item)}
               >
                 {item}
@@ -85,7 +85,7 @@ const Sidebar = ({ menuData, onSubMenuClick, userName, logoUrl }) => {
     return dynamicMenus.map((menu, index) => (
       <li
         key={index}
-        className="hover:bg-gray-700 px-4 py-2 cursor-pointer flex items-center"
+        className="hover:bg-gray-700 px-4 py-2 cursor-pointer flex items-center text-smaller-Size"
         onClick={() => onSubMenuClick(menu.name)}
       >
         <span className="mr-2">{menu.icon}</span>

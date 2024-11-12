@@ -92,7 +92,7 @@ const HorizontalMenu = () => {
             <div className="border rounded bg-gray-50 relative overflow-hidden h-[300px] w-[80%]">
               <div className="flex justify-between items-center p-2">
                 <h3 className="text-lg font-bold">{selectedItem}</h3>
-                <button onClick={() => setExpandedItem(selectedItem)} className="text-sm">
+                <button onClick={() => setExpandedItem(selectedItem)} className="text-lg bg-blue-500 hover:bg-blue-600 text-white px-2 py-1 rounded-full transition-all duration-300">
                   <HiOutlinePlus />
                 </button>
               </div>
@@ -113,7 +113,7 @@ const HorizontalMenu = () => {
           <div className="bg-white bg-opacity-90 p-6 rounded shadow-lg w-[80%] h-[80%] relative">
             <div className="flex justify-between items-center mb-4">
               <h3 className="text-xl font-bold">{expandedItem}</h3>
-              <button onClick={() => setExpandedItem(null)} className="text-lg">
+              <button onClick={() => setExpandedItem(null)} className="text-lg bg-gray-200 hover:bg-gray-300 text-gray-700 px-2 py-1 rounded-full transition-all duration-300">
                 <HiOutlineMinus />
               </button>
             </div>
