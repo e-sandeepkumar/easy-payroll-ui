@@ -110,7 +110,7 @@ const HorizontalMenu = () => {
       {/* Popup Modal for Expanded Item */}
       {expandedItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-          <div className="bg-white p-6 rounded shadow-lg w-[80%] h-[80%] relative">
+          <div className="bg-white bg-opacity-90 p-6 rounded shadow-lg w-[80%] h-[80%] relative">
             <div className="flex justify-between items-center mb-4">
               <h3 className="text-xl font-bold">{expandedItem}</h3>
               <button onClick={() => setExpandedItem(null)} className="text-lg">
@@ -118,14 +118,36 @@ const HorizontalMenu = () => {
               </button>
             </div>
             <div className="overflow-y-auto h-full p-4">
-              {expandedItem === "All Sales" && <Chart options={columnChartData.options} series={columnChartData.series} type="bar" height={300} />}
-              {expandedItem === "Invoices" && <Chart options={groupedBarChartData.options} series={groupedBarChartData.series} type="bar" height={300} />}
-              {expandedItem === "Estimates" && <Chart options={donutChartData.options} series={donutChartData.series} type="donut" height={300} />}
+              {expandedItem === "All Sales" && (
+                <Chart
+                  options={columnChartData.options}
+                  series={columnChartData.series}
+                  type="bar"
+                  height={300}
+                />
+              )}
+              {expandedItem === "Invoices" && (
+                <Chart
+                  options={groupedBarChartData.options}
+                  series={groupedBarChartData.series}
+                  type="bar"
+                  height={300}
+                />
+              )}
+              {expandedItem === "Estimates" && (
+                <Chart
+                  options={donutChartData.options}
+                  series={donutChartData.series}
+                  type="donut"
+                  height={300}
+                />
+              )}
               <p>Content for {expandedItem}</p>
             </div>
           </div>
         </div>
       )}
+
     </div>
   );
 };
