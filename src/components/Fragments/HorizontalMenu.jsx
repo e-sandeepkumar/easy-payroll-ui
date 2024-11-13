@@ -72,7 +72,7 @@ const HorizontalMenu = () => {
       <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
         {selectedItem === "Overview" ? (
           menuItems.map((item, idx) => (
-            <div key={idx} className="border rounded bg-gray-50 relative overflow-hidden h-[300px] w-[80%]">
+            <div key={idx} className="border border-gray-300 bg-white p-6 mr-4 mb-4 rounded-lg shadow-lg relative overflow-hidden h-[300px] w-[80%]">
               <div className="flex justify-between items-center p-2">
                 <h3 className="text-lg font-bold">{item}</h3>
                 <button onClick={() => setExpandedItem(item)} className="text-sm">
@@ -83,13 +83,13 @@ const HorizontalMenu = () => {
                 {item === "All Sales" && <Chart options={columnChartData.options} series={columnChartData.series} type="bar" height={150} />}
                 {item === "Invoices" && <Chart options={groupedBarChartData.options} series={groupedBarChartData.series} type="bar" height={150} />}
                 {item === "Estimates" && <Chart options={donutChartData.options} series={donutChartData.series} type="donut" height={150} />}
-                <p>Content for {item}</p>
+                <p className="break-words max-w-md">Content for {item}</p>
               </div>
             </div>
           ))
         ) : (
           selectedItem && (
-            <div className="border rounded bg-gray-50 relative overflow-hidden h-[300px] w-[80%]">
+            <div className="border border-gray-300 bg-white p-6 mr-4 mb-4 rounded-lg shadow-lg relative overflow-hidden h-[300px] w-[80%]">
               <div className="flex justify-between items-center p-2">
                 <h3 className="text-lg font-bold">{selectedItem}</h3>
                 <button onClick={() => setExpandedItem(selectedItem)} className="text-lg bg-blue-500 hover:bg-blue-600 text-white px-2 py-1 rounded-full transition-all duration-300">
@@ -100,7 +100,7 @@ const HorizontalMenu = () => {
                 {selectedItem === "All Sales" && <Chart options={columnChartData.options} series={columnChartData.series} type="bar" height={150} />}
                 {selectedItem === "Invoices" && <Chart options={groupedBarChartData.options} series={groupedBarChartData.series} type="bar" height={150} />}
                 {selectedItem === "Estimates" && <Chart options={donutChartData.options} series={donutChartData.series} type="donut" height={150} />}
-                <p>Content for {selectedItem}</p>
+                <p className="break-words max-w-md">Content for {selectedItem}</p>
               </div>
             </div>
           )
@@ -142,7 +142,7 @@ const HorizontalMenu = () => {
                   height={300}
                 />
               )}
-              <p>Content for {expandedItem}</p>
+              <p className="break-words max-w-md">Content for {expandedItem}</p>
             </div>
           </div>
         </div>
