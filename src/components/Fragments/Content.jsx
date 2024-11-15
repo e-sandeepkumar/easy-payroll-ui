@@ -4,6 +4,7 @@ import TimeTracking from '../TimeTrack/TimeTracking';
 import NewClient from '../AddClient/NewClient';
 import HorizontalMenu from './HorizontalMenu';
 import Dashboard from '../Dashboard/Dashboard';
+import TestContent from './TestContent';
 
 const Content = ({ selectedPage }) => {
   // Conditionally render the content based on the selected page
@@ -14,7 +15,7 @@ const Content = ({ selectedPage }) => {
       case 'Planner':
         return <NewClient />;
       case 'Overview':
-        return <HorizontalMenu />; //renderPage('Overview Page','This is the Overview content.');
+        return <HorizontalMenu selectedCategory="Sales"/>; //renderPage('Overview Page','This is the Overview content.');
       case 'All Sales':
         return renderPage('All Sales Page','This is the All Sales content.');
       case 'Invoices':
@@ -24,11 +25,11 @@ const Content = ({ selectedPage }) => {
       case 'Sales Orders':
           return renderPage('Sales Orders Page','This is the Sales Orders content.');
       case 'Customers':
-          return renderPage('Customers Page','This is the Customers page content.');
+          return <HorizontalMenu selectedCategory="Customers & Leads"/>;
       case 'Product & Services':
           return renderPage('Product & Services Page','This is the Product & Services content.');
       case 'Expenses':
-          return renderPage('Expenses Page','This is the Expenses content.');
+          return <HorizontalMenu selectedCategory="Expenses"/>;
       case 'Bills':
           return renderPage('Bills Page','This is the Bills content.');
       case 'Vendor':
@@ -42,7 +43,7 @@ const Content = ({ selectedPage }) => {
       case 'Marketing':
           return renderPage('Marketing Page','This is the Marketing content.');
       case 'Employees':
-          return renderPage('Employees Page','This is the Employees content.');
+          return <HorizontalMenu selectedCategory="Payroll"/>;
       case 'Workers Comp':
           return renderPage('Workers Comp Page','This is the Workers Comp content.');
       case 'Time Entries':

@@ -8,6 +8,7 @@ import TimeTracking from "./components/TimeTrack/TimeTracking";
 import LeftSideMenu from "./components/Navigation/LeftSideMenu";
 import Layout from "./components/Fragments/Layout";
 import LoginPage from "./components/Login/LoginPage";
+import TestContent from "./components/Fragments/TestContent";
 import {
   BrowserRouter as Router,
   Routes,
@@ -53,7 +54,7 @@ function App() {
         {/* Route to display the Layout */}
         {/*
               <Route path="/layout-form" element={<Layout />} /> */}
-
+ <Route path="/test" element={<TestContent />} />
         {/* Login Page */}
         <Route
           path="/"
