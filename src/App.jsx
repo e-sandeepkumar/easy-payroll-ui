@@ -8,14 +8,15 @@ import TimeTracking from "./components/TimeTrack/TimeTracking";
 import LeftSideMenu from "./components/Navigation/LeftSideMenu";
 import Layout from "./components/Fragments/Layout";
 import LoginPage from "./components/Login/LoginPage";
-import TestContent from "./components/Fragments/TestContent";
+
+
 import {
   BrowserRouter as Router,
   Routes,
   Route,
   Navigate,
 } from "react-router-dom";
-import Dashboard from "./components/Dashboard/Dashboard";
+import Dashboard from "./components/Dashboards/Dashboard";
 
 //import Invoice from './components/Invoice';
 
@@ -30,56 +31,11 @@ function App() {
   return (
     <Router>
       <Routes>
-        {/*   */}
-        {/* Route to display the New Client Form */}
-        {/*
-              <Route path="/new-client" element={<NewClient />} />
 
-               */}
-        {/* Route to display the New Form */}
-        {/*
-              <Route path="/new-form" element={<InvoiceForm />} />
-
-               */}
-        {/* Route to display the Time Tracking */}
-        {/*
-              <Route path="/time-track" element={<TimeTracking />} />
-
-                */}
-        {/* Route to display the Left side menu */}
-        {/*
-              <Route path="/leftSide-menu" element={<LeftSideMenu />} />
-
-               */}
-        {/* Route to display the Layout */}
-        {/*
-              <Route path="/layout-form" element={<Layout />} /> */}
- <Route path="/test" element={<TestContent />} />
-        {/* Login Page */}
-        <Route
-          path="/"
-          element={
-            userName ? (
-              <Navigate to="/layout-form" />
-            ) : (
-              <LoginPage onLogin={handleLogin} />
-            )
-          }
-        />
-
-        {/* Main Page after Login */}
-        <Route
-          path="/layout-form"
-          element={
-            userName ? <Layout userName={userName} /> : <Navigate to="/" />
-          }
-        />
-
-        {/* Default route to redirect or show a message */}
-        {/* <Route
-                path="*"
-                element={<h2 className="text-center mt-10">Select a form from the URL</h2>}
-              /> */}
+        <Route path="/test" element={<Layout />}>
+          <Route index element={<Dashboard />} />
+          {/* Add more routes here as needed */}
+        </Route>
       </Routes>
     </Router>
   );
