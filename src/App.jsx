@@ -8,7 +8,19 @@ import TimeTracking from "./components/TimeTrack/TimeTracking";
 import LeftSideMenu from "./components/Navigation/LeftSideMenu";
 import Layout from "./components/Fragments/Layout";
 import LoginPage from "./components/Login/LoginPage";
-
+import Transaction from "./components/Transactions/Transaction";
+import Applications from "./components/Apps/Applications";
+import Budget from "./components/Budgets/Budget";
+import Commerce from "./components/Commerces/Commerce";
+import CustomersAndLeads from "./components/CustomersLeads/CustomersAndLeads";
+import Expense from "./components/Expenses/Expense";
+import LendingAndBanking from "./components/LendingBanking/LendingAndBanking";
+import MyAccountant from "./components/MyAccountants/MyAccountant";
+import Payroll from "./components/Payrolls/Payroll";
+import Report from "./components/Reports/Report";
+import Sale from "./components/Sales/Sale";
+import Tax from "./components/Taxes/Tax";
+import Time from "./components/Times/Time";
 
 import {
   BrowserRouter as Router,
@@ -32,8 +44,22 @@ function App() {
     <Router>
       <Routes>
 
-        <Route path="/test" element={<Layout />}>
+        <Route path="/" element={<Layout />}>
           <Route index element={<Dashboard />} />
+          <Route path="/transactions" element={<Transaction />} />
+          <Route path="/sales" element={<Sale />} />
+          <Route path="/expense" element={<Expense />} />
+          <Route path="/cutomLeads" element={<CustomersAndLeads />} />
+          <Route path="/report" element={<Report />} />
+          <Route path="/payroll" element={<Payroll />} />
+          <Route path="/time" element={<Time />} />
+          <Route path="/budget" element={<Budget />} />
+          <Route path="/taxes" element={<Tax />} />
+          <Route path="/myAcc" element={<MyAccountant />} />
+          <Route path="/lendBank" element={<LendingAndBanking />} />
+          <Route path="/commerce" element={<Commerce />} />
+          <Route path="/app" element={<Applications />} />
+
           {/* Add more routes here as needed */}
         </Route>
       </Routes>

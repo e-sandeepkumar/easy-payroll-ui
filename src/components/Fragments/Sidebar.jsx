@@ -1,25 +1,27 @@
 import React, { useState } from "react";
 import { FaChevronRight } from "react-icons/fa";
 import MenuIcons from "./MenuIcons";
+import { useNavigate } from "react-router-dom";
 
 const Sidebar = () => {
   const menuItems = [
-    { name: "Dashboards", icon: MenuIcons.Dashboards, subItems: ["Home", "Planner"] },
-    { name: "Transactions", icon: MenuIcons.Transactions, subItems: ["Bank transaction", "App transaction", "Receipts", "Reconcile", "Rules", "Chart of accounts", "Recurring transactions"] },
-    { name: "Sales", icon: MenuIcons.Sales, subItems: ["Overview", "All Sales", "Invoices", "Estimates", "Sales Orders", "Recurring payments", "Customers", "Product & services"] },
-    { name: "Expenses", icon: MenuIcons.Expenses, subItems: ["Expenses", "Bills", "Vendors", "Contractors", "Mileage", "1099 filings"] },
-    { name: "Customers & leads", icon: MenuIcons.CustomersAndLeads, subItems: ["Overview", "Customers", "Marketing"] },
-    { name: "Reports", icon: MenuIcons.Reports },
-    { name: "Payroll", icon: MenuIcons.Payroll, subItems: ["Employees", "Contractors", "Workers' comp"] },
-    { name: "Time", icon: MenuIcons.Time, subItems: ["Overview", "Time entries"] },
-    { name: "Budgets", icon: MenuIcons.Budgets },
-    { name: "Taxes", icon: MenuIcons.Taxes, subItems: ["Sales Tax", "Income Tax", "1099 filings"] },
-    { name: "My accountant", icon: MenuIcons.MyAccountant },
-    { name: "Lending & banking", icon: MenuIcons.LendingAndBanking, subItems: ["Term loan", "PPP center"] },
-    { name: "Commerce", icon: MenuIcons.Commerce, subItems: ["Overview", "Orders", "Shipping", "Payouts"] },
-    { name: "Apps", icon: MenuIcons.Apps, subItems: ["Overview", "Find apps"] },
+    { name: "Dashboards", icon: MenuIcons.Dashboards, subItems: ["Home", "Planner"], path: "/",title: "Dashboard" },
+    { name: "Transactions", icon: MenuIcons.Transactions, subItems: ["Bank transaction", "App transaction", "Receipts", "Reconcile", "Rules", "Chart of accounts", "Recurring transactions"], path: "/transactions",title: "Transactions" },
+    { name: "Sales", icon: MenuIcons.Sales, subItems: ["Overview", "All Sales", "Invoices", "Estimates", "Sales Orders", "Recurring payments", "Customers", "Product & services"],path: "/sales",title: "Sales" },
+    { name: "Expenses", icon: MenuIcons.Expenses, subItems: ["Expenses", "Bills", "Vendors", "Contractors", "Mileage", "1099 filings"],path: "/expense",title: "Expenses" },
+    { name: "Customers & leads", icon: MenuIcons.CustomersAndLeads, subItems: ["Overview", "Customers", "Marketing"],path: "/cutomLeads",title: "CustomersAndLeads" },
+    { name: "Reports", icon: MenuIcons.Reports,path: "/report",title: "Reports" },
+    { name: "Payroll", icon: MenuIcons.Payroll, subItems: ["Employees", "Contractors", "Workers' comp"],path: "/payroll",title: "Payrolls" },
+    { name: "Time", icon: MenuIcons.Time, subItems: ["Overview", "Time entries"],path: "/time",title: "Time" },
+    { name: "Budgets", icon: MenuIcons.Budgets,path: "/budget",title: "Budgets" },
+    { name: "Taxes", icon: MenuIcons.Taxes, subItems: ["Sales Tax", "Income Tax", "1099 filings"],path: "/taxes",title: "Taxes" },
+    { name: "My accountant", icon: MenuIcons.MyAccountant,path: "/myAcc",title: "My accountant" },
+    { name: "Lending & banking", icon: MenuIcons.LendingAndBanking, subItems: ["Term loan", "PPP center"],path: "/lendBank",title: "Lending & banking" },
+    { name: "Commerce", icon: MenuIcons.Commerce, subItems: ["Overview", "Orders", "Shipping", "Payouts"],path: "/commerce",title: "Commerce" },
+    { name: "Apps", icon: MenuIcons.Apps, subItems: ["Overview", "Find apps"],path: "/app",title: "Apps" },
   ];
 
+  const navigate = useNavigate();
   const [hoveredMenu, setHoveredMenu] = useState(null);
 
   const handleMouseEnter = (index) => {
@@ -28,6 +30,11 @@ const Sidebar = () => {
 
   const handleMouseLeave = () => {
     setHoveredMenu(null);
+  };
+
+  const handleMenuClick = (item) => {
+      document.title = item.title;
+      navigate(item.path); // Navigate to the specified route
   };
 
   return (
@@ -42,7 +49,9 @@ const Sidebar = () => {
               className="relative py-2 px-4 hover:bg-gray-700 rounded cursor-pointer flex items-center text-left"
               onMouseEnter={() => handleMouseEnter(idx)}
               onMouseLeave={handleMouseLeave}
+              onClick={() => handleMenuClick(item)} // Navigate on click
             >
+
               {/* Icon */}
               <div className="mr-4 text-lg">{item.icon}</div>
 
@@ -51,6 +60,7 @@ const Sidebar = () => {
 
               {/* Chevron */}
               {item.subItems && <FaChevronRight />}
+
 
               {/* Submenu */}
               {hoveredMenu === idx && item.subItems && (
@@ -69,6 +79,7 @@ const Sidebar = () => {
                   ))}
                 </ul>
               )}
+
             </li>
           ))}
         </ul>
