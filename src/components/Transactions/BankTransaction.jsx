@@ -27,7 +27,7 @@ const BankTransaction = () => {
           <p className="text-xl font-bold text-red-600">-3,621.93</p>
           <p className="text-gray-600">Bank Balance</p>
           <p className="text-lg font-bold mt-2">$1,201.00</p>
-          <p className="text-gray-600">In QuickBooks</p>
+          <p className="text-gray-600">In Pommala</p>
           <p className="text-right text-gray-500 mt-2">25</p>
         </div>
 
@@ -39,7 +39,7 @@ const BankTransaction = () => {
           <p className="text-xl font-bold text-blue-600">$200.00</p>
           <p className="text-gray-600">Bank Balance</p>
           <p className="text-lg font-bold mt-2">$800.00</p>
-          <p className="text-gray-600">In QuickBooks</p>
+          <p className="text-gray-600">In Pommala</p>
           <p className="text-right text-gray-500 mt-2">1</p>
         </div>
 
@@ -51,7 +51,7 @@ const BankTransaction = () => {
           <p className="text-xl font-bold text-gray-800">$304.96</p>
           <p className="text-gray-600">Bank Balance</p>
           <p className="text-lg font-bold mt-2">$157.72</p>
-          <p className="text-gray-600">In QuickBooks</p>
+          <p className="text-gray-600">In Pommala</p>
           <p className="text-right text-gray-500 mt-2">7</p>
         </div>
       </div>

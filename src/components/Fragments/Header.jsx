@@ -22,7 +22,7 @@ const Header = ({ toggleSidebar }) => {
           </div>
           {/* Company Name */}
           <h1 className="text-xl font-medium text-gray-700">
-            Craig's Design and Landscaping Services
+            Pommala Services
           </h1>
         </div>
       </div>
