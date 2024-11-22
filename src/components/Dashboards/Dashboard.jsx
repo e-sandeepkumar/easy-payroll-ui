@@ -1,10 +1,33 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import Chart from "react-apexcharts";
 import Home from "./Home";
 import Planner from "./Planner";
 
 const Dashboard = () => {
+    const location = useLocation();
   const [activeTab, setActiveTab] = useState("Home");
+   const [pageTitle, setPageTitle] = useState("");
+
+  useEffect(() => {
+      // Parse the title from location.state and set it
+      if (location.state?.title) {
+        setPageTitle(location.state.title);
+      }
+
+      // Parse the 'tab' query parameter from the URL
+      const queryParams = new URLSearchParams(location.search);
+      const tab = queryParams.get("tab");
+      if (tab) {
+        setActiveTab(tab);
+      }
+    }, [location]);
+
+    const handleTabClick = (tab) => {
+      setActiveTab(tab);
+      navigate(`/?tab=${tab}`, { state: { title: pageTitle } });
+    };
+
 
   return (
     <div className="flex flex-col h-screen">

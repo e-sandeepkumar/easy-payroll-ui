@@ -1,11 +1,14 @@
 import React, { useState } from "react";
 import Header from "./Header";
 import Sidebar from "./Sidebar";
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import Footer from "./Footer";
 
 const Layout = () => {
   const [isSidebarVisible, setIsSidebarVisible] = useState(true);
+ const location = useLocation();
+  // Retrieve the page title from location.state
+    const pageTitle = location.state?.title || "Pommala Services";
 
   const toggleSidebar = () => {
     setIsSidebarVisible((prev) => !prev);

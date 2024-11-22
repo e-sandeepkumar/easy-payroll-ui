@@ -1,5 +1,8 @@
 import React, { useState } from "react";
 import BankTransaction from "./BankTransaction";
+import AppTransaction from "./AppTransaction";
+import ReceiptsPage from "./ReceiptsPage";
+import RulesPage from "./RulesPage";
 
 const Transaction = () => {
   const subItems = [
@@ -42,7 +45,18 @@ const Transaction = () => {
           {activeTab === "Bank transaction" && (
               <BankTransaction />
 
-            )}
+          )}
+          {activeTab === "App transaction" && (
+              <AppTransaction />
+
+          )}
+          {activeTab === "Receipts" && (
+              <ReceiptsPage />
+          )}
+          {activeTab === "Rules" && (
+              <RulesPage />
+          )}
+
         </p>
       </div>
     </div>
