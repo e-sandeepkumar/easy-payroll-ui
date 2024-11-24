@@ -3,6 +3,8 @@ import BankTransaction from "./BankTransaction";
 import AppTransaction from "./AppTransaction";
 import ReceiptsPage from "./ReceiptsPage";
 import RulesPage from "./RulesPage";
+import ChartOfAccounts from "./ChartOfAccounts";
+import RecurringTransactions from "./RecurringTransactions";
 
 const Transaction = () => {
   const subItems = [
@@ -41,20 +43,27 @@ const Transaction = () => {
       <div className="bg-white shadow rounded p-4">
         <h2 className="text-lg font-bold mb-4">{activeTab}</h2>
         <p className="text-gray-600">
-            <span className="font-medium">{activeTab}</span> Under construction.
+
           {activeTab === "Bank transaction" && (
               <BankTransaction />
-
           )}
           {activeTab === "App transaction" && (
               <AppTransaction />
-
           )}
           {activeTab === "Receipts" && (
               <ReceiptsPage />
           )}
           {activeTab === "Rules" && (
               <RulesPage />
+          )}
+          {activeTab === "Chart of accounts" && (
+              <ChartOfAccounts />
+          )}
+          {activeTab === "Recurring transactions" && (
+              <RecurringTransactions />
+          )}
+          {activeTab === "Reconcile" && (
+              <span className="font-medium">Under construction.</span>
           )}
 
         </p>
