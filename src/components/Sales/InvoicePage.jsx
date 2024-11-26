@@ -8,7 +8,7 @@ const InvoicePage = () => {
     <div className="fixed inset-0 bg-gray-100 p-8 overflow-auto">
       {/* Close Button */}
       <button
-        onClick={() => navigate("/")}
+        onClick={() => navigate("/sales?tab=allSale")}
         className="absolute top-4 right-4 text-gray-600 hover:text-gray-900"
       >
         <svg
