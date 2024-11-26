@@ -1,10 +1,16 @@
 import React, { useState } from "react";
+import SalesOverview from "./SalesOverview";
 
 const Sale = () => {
   const subItems = [
-    "Sales Tax",
-    "Income Tax",
-    "1099 fillings",
+    "Overview",
+    "All Sales",
+    "Invoices",
+    "Estimates",
+    "Sales Orders",
+    "Recurring Payments",
+    "Customers",
+    "Product & services",
   ];
 
   const [activeTab, setActiveTab] = useState(subItems[0]); // Default to the first sub-item
@@ -34,6 +40,9 @@ const Sale = () => {
         <p className="text-gray-600">
           Content for <span className="font-medium">{activeTab}</span> goes here.
         </p>
+        {activeTab === "Overview" && (
+            <SalesOverview />
+        )}
       </div>
     </div>
   );
