@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import SalesOverview from "./SalesOverview";
+import AllSales from "./AllSales";
 
 const Sale = () => {
   const subItems = [
@@ -42,6 +43,9 @@ const Sale = () => {
         </p>
         {activeTab === "Overview" && (
             <SalesOverview />
+        )}
+        {activeTab === "All Sales" && (
+            <AllSales />
         )}
       </div>
     </div>

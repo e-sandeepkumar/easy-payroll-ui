@@ -21,6 +21,7 @@ import Report from "./components/Reports/Report";
 import Sale from "./components/Sales/Sale";
 import Tax from "./components/Taxes/Tax";
 import Time from "./components/Times/Time";
+import InvoicePage from "./components/Sales/InvoicePage";
 
 import {
   BrowserRouter as Router,
@@ -59,6 +60,9 @@ function App() {
           <Route path="/lendBank" element={<LendingAndBanking />} />
           <Route path="/commerce" element={<Commerce />} />
           <Route path="/app" element={<Applications />} />
+
+          {/* Popup page from sales page */}
+          <Route path="/popup/:type" element={<InvoicePage />} />
 
           {/* Add more routes here as needed */}
         </Route>
