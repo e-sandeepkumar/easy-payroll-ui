@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import ExpensesPage from "./ExpensesPage";
 
 const Expense = () => {
   const subItems = [
@@ -36,6 +37,9 @@ const Expense = () => {
         <p className="text-gray-600">
           Content for <span className="font-medium">{activeTab}</span> goes here.
         </p>
+        {activeTab === "Expenses" && (
+            <ExpensesPage />
+        )}
       </div>
     </div>
   );
