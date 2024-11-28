@@ -1,6 +1,10 @@
 import React, { useState } from "react";
 import SalesOverview from "./SalesOverview";
 import AllSales from "./AllSales";
+import InvoicePage from "./InvoicePage";
+import EstimatesPage from "./EstimatesPage";
+import SalesOrders from "./SalesOrders";
+import CustomerPage from "./CustomerPage";
 
 const Sale = () => {
   const subItems = [
@@ -46,6 +50,18 @@ const Sale = () => {
         )}
         {activeTab === "All Sales" && (
             <AllSales />
+        )}
+        {activeTab === "Invoices" && (
+            <InvoicePage />
+        )}
+        {activeTab === "Estimates" && (
+            <EstimatesPage />
+        )}
+        {activeTab === "Sales Orders" && (
+            <SalesOrders />
+        )}
+        {activeTab === "Customers" && (
+            <CustomerPage />
         )}
       </div>
     </div>

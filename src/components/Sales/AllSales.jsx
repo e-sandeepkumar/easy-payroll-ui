@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import InvoicePage from "./InvoicePage";
+import SalesInvoiceForm from "./SalesInvoiceForm";
 
 // Sample data for transactions
 const data = [

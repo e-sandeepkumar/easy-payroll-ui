@@ -14,11 +14,11 @@ const Sidebar = () => {
     { name: "Payroll", icon: MenuIcons.Payroll, subItems: [{name: "Employees",path:"/payroll?tab=employee"}, {name: "Contractors",path:"/payroll?tab=contractors"}, {name: "Workers' comp",path:"/payroll?tab=workersComp"}],path: "/payroll",title: "Payrolls" },
     { name: "Time", icon: MenuIcons.Time, subItems: [{name: "Overview",path:"/time?tab=timeOverview"}, {name: "Time entries",path:"/time?tab=timeEntries"}],path: "/time",title: "Time" },
     { name: "Budgets", icon: MenuIcons.Budgets,path: "/budget",title: "Budgets" },
-    { name: "Taxes", icon: MenuIcons.Taxes, subItems: [{name: "Sales Tax",path:"/taxes?tab=salesTax"}, {name: "Income Tax",path:"/taxes?tab=incomeTax"}, {name: "1099 filings",path:"/taxes?tab=1099Fillings"}],path: "/taxes",title: "Taxes" },
+    /* { name: "Taxes", icon: MenuIcons.Taxes, subItems: [{name: "Sales Tax",path:"/taxes?tab=salesTax"}, {name: "Income Tax",path:"/taxes?tab=incomeTax"}, {name: "1099 filings",path:"/taxes?tab=1099Fillings"}],path: "/taxes",title: "Taxes" },
     { name: "My accountant", icon: MenuIcons.MyAccountant,path: "/myAcc",title: "My accountant" },
     { name: "Lending & banking", icon: MenuIcons.LendingAndBanking, subItems: [{name: "Term loan",path:"/lendBank?tab=termLoan"}, {name: "PPP center",path:"/lendBank?tab=pppCenter"}],path: "/lendBank",title: "Lending & banking" },
     { name: "Commerce", icon: MenuIcons.Commerce, subItems: [{name: "Overview",path:"/commerce?tab=commerceOverview"}, {name: "Orders",path:"/commerce?tab=orders"}, {name: "Shipping",path:"/commerce?tab=shipping"}, {name: "Payouts",path:"/commerce?tab=payouts"}],path: "/commerce",title: "Commerce" },
-    { name: "Apps", icon: MenuIcons.Apps, subItems: [{name: "Overview",path:"/app?tab=appOverview"}, {name: "Find apps",path:"/app?tab=findApp"}],path: "/app",title: "Apps" },
+    { name: "Apps", icon: MenuIcons.Apps, subItems: [{name: "Overview",path:"/app?tab=appOverview"}, {name: "Find apps",path:"/app?tab=findApp"}],path: "/app",title: "Apps" }, */
   ];
 
   const navigate = useNavigate();
