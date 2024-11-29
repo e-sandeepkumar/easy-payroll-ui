@@ -1,10 +1,14 @@
 import React, { useState } from "react";
 import ExpensesPage from "./ExpensesPage";
+import Bills from "./Bills";
+import VendorsPage from "./VendorsPage";
+import Contractors from "./Contractors";
+import FillingsPage from "./FillingsPage";
 
 const Expense = () => {
   const subItems = [
     "Expenses",
-    "Billd",
+    "Bills",
     "Vendors",
     "Contractors",
     "Mileage",
@@ -34,11 +38,20 @@ const Expense = () => {
       {/* Content Area */}
       <div className="bg-white shadow rounded p-4">
         <h2 className="text-lg font-bold mb-4">{activeTab}</h2>
-        <p className="text-gray-600">
-          Content for <span className="font-medium">{activeTab}</span> goes here.
-        </p>
         {activeTab === "Expenses" && (
             <ExpensesPage />
+        )}
+        {activeTab === "Bills" && (
+            <Bills />
+        )}
+        {activeTab === "Vendors" && (
+            <VendorsPage />
+        )}
+        {activeTab === "Contractors" && (
+            <Contractors />
+        )}
+        {activeTab === "Mileage" && (
+            <FillingsPage />
         )}
       </div>
     </div>
