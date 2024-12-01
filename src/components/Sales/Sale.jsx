@@ -44,10 +44,6 @@ const Sale = () => {
 
       {/* Content Area */}
       <div className="bg-white shadow rounded p-4">
-        <h2 className="text-lg font-bold mb-4">{activeTab}</h2>
-        <p className="text-gray-600">
-          Content for <span className="font-medium">{activeTab}</span> goes here.
-        </p>
         {activeTab === "saleOverview" && (
             <SalesOverview />
         )}
@@ -66,6 +62,12 @@ const Sale = () => {
         {activeTab === "custom" && (
             <CustomerPage />
         )}
+        {activeTab === "productService" && (
+            <p className="text-gray-600">
+              Content for <span className="font-medium">{activeTab}</span> goes here.
+            </p>
+        )}
+
       </div>
     </div>
   );

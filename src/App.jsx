@@ -24,6 +24,8 @@ import Time from "./components/Times/Time";
 import SalesInvoiceForm from "./components/Sales/SalesInvoiceForm";
 import ImportInvoicesPage from "./components/Sales/ImportInvoicesPage";
 import EstimateForm from "./components/Sales/EstimateForm";
+import NewCustomer from "./components/CustomersLeads/NewCustomer";
+import ImportCustomers from "./components/CustomersLeads/ImportCustomers"
 
 import {
   BrowserRouter as Router,
@@ -67,6 +69,9 @@ function App() {
           <Route path="/popup/:type" element={<SalesInvoiceForm />} />
           <Route path="/popup/importInvoicePage" element={<ImportInvoicesPage />} />
           <Route path="/popup/estimateForm" element={<EstimateForm />} />
+
+          <Route path="/new-customer" element={<NewCustomer />} />
+          <Route path="/import-customers" element={<ImportCustomers />} />
 
           {/* Add more routes here as needed */}
         </Route>
