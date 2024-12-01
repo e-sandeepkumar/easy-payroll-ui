@@ -1,39 +1,46 @@
 import React, { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import BankTransaction from "./BankTransaction";
 import AppTransaction from "./AppTransaction";
 import ReceiptsPage from "./ReceiptsPage";
 import RulesPage from "./RulesPage";
 import ChartOfAccounts from "./ChartOfAccounts";
 import RecurringTransactions from "./RecurringTransactions";
+import useQueryParams from "../Fragments/useQueryParams";
+import menuItems from "../Fragments/menuItems";
 
 const Transaction = () => {
-  const subItems = [
-    "Bank transaction",
-    "App transaction",
-    "Receipts",
-    "Reconcile",
-    "Rules",
-    "Chart of accounts",
-    "Recurring transactions",
-  ];
 
-  const [activeTab, setActiveTab] = useState(subItems[0]); // Default to the first sub-item
+  const navigate = useNavigate();
+  const { activeTab, pageTitle } = useQueryParams();
+  const transactionsSubItems = menuItems.find((item) => item.name === "Transactions")?.subItems;
+  console.log(transactionsSubItems);
+
+  // Handle tab click
+  const handleTabClick = (tab) => {
+    const selectedItem = transactionsSubItems.find((item) => item.path.includes(`tab=${tab}`));
+    if (selectedItem) {
+      navigate(selectedItem.path, { state: { title: pageTitle } });
+    }
+  };
+
+  //const [activeTab, setActiveTab] = useState(subItems[0]); // Default to the first sub-item
 
   return (
     <div className="p-4">
       {/* Horizontal Navigation */}
       <div className="flex border-b border-gray-300 mb-4 space-x-4 overflow-x-auto">
-        {subItems.map((item, index) => (
+        {transactionsSubItems.map((item) => (
           <button
-            key={index}
+            key={item.name}
             className={`px-4 py-2 text-sm font-medium whitespace-nowrap ${
-              activeTab === item
+              activeTab === item.path.split("=")[1]
                 ? "text-blue-600 border-b-2 border-blue-600"
                 : "text-gray-600 hover:text-blue-600"
             }`}
-            onClick={() => setActiveTab(item)}
+            onClick={() => handleTabClick(item.path.split("=")[1])}
           >
-            {item}
+            {item.name}
           </button>
         ))}
       </div>
@@ -41,28 +48,28 @@ const Transaction = () => {
 
       {/* Content Area */}
       <div className="bg-white shadow rounded p-4">
-        <h2 className="text-lg font-bold mb-4">{activeTab}</h2>
+
         <p className="text-gray-600">
 
-          {activeTab === "Bank transaction" && (
+          {activeTab === "bankTranc" && (
               <BankTransaction />
           )}
-          {activeTab === "App transaction" && (
+          {activeTab === "appTranc" && (
               <AppTransaction />
           )}
-          {activeTab === "Receipts" && (
+          {activeTab === "receipts" && (
               <ReceiptsPage />
           )}
-          {activeTab === "Rules" && (
+          {activeTab === "rules" && (
               <RulesPage />
           )}
-          {activeTab === "Chart of accounts" && (
+          {activeTab === "chartAcc" && (
               <ChartOfAccounts />
           )}
-          {activeTab === "Recurring transactions" && (
+          {activeTab === "recurTrans" && (
               <RecurringTransactions />
           )}
-          {activeTab === "Reconcile" && (
+          {activeTab === "reconcile" && (
               <span className="font-medium">Under construction.</span>
           )}
 
