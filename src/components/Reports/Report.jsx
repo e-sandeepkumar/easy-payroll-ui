@@ -1,37 +1,50 @@
 import React, { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import ReportPage from "./ReportPage";
+import useQueryParams from "../Fragments/useQueryParams";
+import menuItems from "../Fragments/menuItems";
 
 const Report = () => {
-  const subItems = [
-    "Payroll",
-  ];
+  const navigate = useNavigate();
+    const { activeTab, pageTitle } = useQueryParams();
+    const transactionsSubItems = menuItems.find((item) => item.name === "Reports")?.subItems;
+    console.log(transactionsSubItems);
 
-  const [activeTab, setActiveTab] = useState(subItems[0]); // Default to the first sub-item
+    // Handle tab click
+    const handleTabClick = (tab) => {
+      const selectedItem = transactionsSubItems.find((item) => item.path.includes(`tab=${tab}`));
+      if (selectedItem) {
+        navigate(selectedItem.path, { state: { title: pageTitle } });
+      }
+    };
 
   return (
     <div className="p-4">
       {/* Horizontal Navigation */}
       <div className="flex border-b border-gray-300 mb-4 space-x-4 overflow-x-auto">
-        {subItems.map((item, index) => (
+        {transactionsSubItems.map((item) => (
           <button
-            key={index}
+            key={item.name}
             className={`px-4 py-2 text-sm font-medium whitespace-nowrap ${
-              activeTab === item
+              activeTab === item.path.split("=")[1]
                 ? "text-blue-600 border-b-2 border-blue-600"
                 : "text-gray-600 hover:text-blue-600"
             }`}
-            onClick={() => setActiveTab(item)}
+            onClick={() => handleTabClick(item.path.split("=")[1])}
           >
-            {item}
+            {item.name}
           </button>
         ))}
       </div>
 
       {/* Content Area */}
       <div className="bg-white shadow rounded p-4">
-        <h2 className="text-lg font-bold mb-4">{activeTab}</h2>
         <p className="text-gray-600">
           Content for <span className="font-medium">{activeTab}</span> goes here.
         </p>
+        {activeTab === "report" && (
+            <ReportPage />
+        )}
       </div>
     </div>
   );

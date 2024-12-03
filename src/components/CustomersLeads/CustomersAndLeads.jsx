@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Overview from "./Overview";
+import CustomerPage from "./CustomerPage";
+import Marketing from "./Marketing";
 import useQueryParams from "../Fragments/useQueryParams";
 import menuItems from "../Fragments/menuItems";
 
@@ -44,6 +46,12 @@ const CustomersAndLeads = () => {
         </p>
         {activeTab === "custOverview" && (
             <Overview />
+        )}
+        {activeTab === "customers" && (
+            <CustomerPage />
+        )}
+        {activeTab === "marketing" && (
+            <Marketing />
         )}
       </div>
     </div>
