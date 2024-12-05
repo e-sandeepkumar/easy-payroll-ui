@@ -4,22 +4,22 @@ const ManagementReports = () => {
   const reports = [
     {
       name: 'Company Overview',
-      type: 'QUICKBOOKS REPORT',
-      createdBy: 'QuickBooks',
+      type: 'POMMALA SERVICE REPORT',
+      createdBy: 'Pommala Service',
       lastModified: '2 days ago',
       reportPeriod: 'This year',
     },
     {
       name: 'Sales Performance',
-      type: 'QUICKBOOKS REPORT',
-      createdBy: 'QuickBooks',
+      type: 'POMMALA SERVICE REPORT',
+      createdBy: 'Pommala Service',
       lastModified: '1 week ago',
       reportPeriod: 'This year',
     },
     {
       name: 'Expenses Performance',
-      type: 'QUICKBOOKS REPORT',
-      createdBy: 'QuickBooks',
+      type: 'POMMALA SERVICE REPORT',
+      createdBy: 'Pommala Service',
       lastModified: '3 weeks ago',
       reportPeriod: 'This year',
     },
