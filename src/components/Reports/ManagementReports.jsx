@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import ManageReportPopup from "./ManageReportPopup";
 
 const ManagementReports = () => {
   const reports = [
@@ -24,12 +25,18 @@ const ManagementReports = () => {
       reportPeriod: 'This year',
     },
   ];
+  const openPopup = () => setIsPopupOpen(true);
+  const closePopup = () => setIsPopupOpen(false);
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
 
   return (
     <div className="p-6">
       <div className="flex justify-between items-center mb-4">
         <h1 className="text-xl font-semibold">Management Reports</h1>
-        <button className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">
+        <button
+          onClick={openPopup}
+          className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
+        >
           Create management report
         </button>
       </div>
@@ -78,6 +85,8 @@ const ManagementReports = () => {
           </tbody>
         </table>
       </div>
+      {/* Popup */}
+      {isPopupOpen && <ManageReportPopup onClose={closePopup} />}
     </div>
   );
 };

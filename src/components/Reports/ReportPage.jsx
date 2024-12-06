@@ -10,6 +10,7 @@ import Employees from './Employees';
 import ForMyAccountant from './ForMyAccountant';
 import Payroll from './Payroll';
 import ManagementReports from "./ManagementReports";
+import CustomReport from "./CustomReport";
 
 const ReportPage = () => {
   const [activeTab, setActiveTab] = useState(0);
@@ -189,6 +190,7 @@ const ReportPage = () => {
         </div>
       )}
       {activeTab === 2 && <ManagementReports />}
+      {activeTab === 1 && <CustomReport />}
     </div>
   );
 };
