@@ -25,7 +25,11 @@ import SalesInvoiceForm from "./components/Sales/SalesInvoiceForm";
 import ImportInvoicesPage from "./components/Sales/ImportInvoicesPage";
 import EstimateForm from "./components/Sales/EstimateForm";
 import NewCustomer from "./components/CustomersLeads/NewCustomer";
-import ImportCustomers from "./components/CustomersLeads/ImportCustomers"
+import ImportCustomers from "./components/CustomersLeads/ImportCustomers";
+import EmployeeProfile from "./components/Payrolls/EmployeeProfile";
+import ContractorDetails from "./components/Payrolls/ContractorDetails";
+import ExpensePage from "./components/Payrolls/ExpensePage";
+import BudgetDetails from "./components/Budgets/BudgetDetails";
 
 import {
   BrowserRouter as Router,
@@ -72,6 +76,12 @@ function App() {
 
           <Route path="/new-customer" element={<NewCustomer />} />
           <Route path="/import-customers" element={<ImportCustomers />} />
+
+          <Route path="/profile/:id" element={<EmployeeProfile />} />
+          <Route path="/contractor/:name" element={<ContractorDetails />} />
+          <Route path="/expensePopup" element={<ExpensePage />} />
+
+          <Route path="/budget-details" element={<BudgetDetails />} />
 
           {/* Add more routes here as needed */}
         </Route>

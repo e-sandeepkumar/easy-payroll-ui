@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import BudgetOverview from "./BudgetOverview";
 
 const Budget = () => {
   const subItems = [
@@ -28,10 +29,9 @@ const Budget = () => {
 
       {/* Content Area */}
       <div className="bg-white shadow rounded p-4">
-        <h2 className="text-lg font-bold mb-4">{activeTab}</h2>
-        <p className="text-gray-600">
-          Content for <span className="font-medium">{activeTab}</span> goes here.
-        </p>
+        {activeTab === "Budget" && (
+              <BudgetOverview />
+          )}
       </div>
     </div>
   );
